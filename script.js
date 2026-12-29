@@ -39,7 +39,7 @@ function showToast(text) {
 document.getElementById("share-btn").addEventListener("click", async () => {
   const shareData = {
     title: "Thư mời Lễ Tốt Nghiệp — Đới Thị Anh Thơ",
-    text: "Con mời em Bo và em Bở đến dự lễ tốt nghiệp của con: 8:30–10:30, Thứ Tư 10/02/2027 tại Trường THPT Nghĩa Minh nhé!",
+    text: "Chị mời em Bo và em Bở đến dự lễ tốt nghiệp của chị: 8:30–10:30, Thứ Tư 10/02/2027 tại Trường THPT Nghĩa Minh nhé!",
     url: location.href,
   };
   if (navigator.share) {
