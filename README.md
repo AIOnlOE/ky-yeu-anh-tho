@@ -11,7 +11,7 @@ Thiệp mời online cho buổi lễ tốt nghiệp và chụp kỷ yếu lớp 
 | File | Vai trò |
 | --- | --- |
 | `index.html` | Nội dung thiệp (tên, thời gian, địa điểm, nút bấm) |
-| `style.css` | Giao diện hồng – vàng – kem, viền tem thư, sticker |
+| `style.css` | Giao diện đen kem tối giản, mũ tốt nghiệp vẽ nét |
 | `script.js` | Confetti, nút chia sẻ thiệp |
 
 Muốn sửa thông tin, mở `index.html` và tìm các dòng ghi chú **SỬA Ở ĐÂY**.
