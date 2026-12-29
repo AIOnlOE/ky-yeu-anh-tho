@@ -281,3 +281,63 @@ footer p { margin: 0; font: 700 14px "Baloo 2", sans-serif; letter-spacing: .04e
   .sticker-heart { width: 42px; }
   .sticker-book { width: 50px; }
 }
+
+/* --- Nét lấy từ mẫu mới: washi tape, sao lấp lánh, chữ serif "gia đình mình" --- */
+.card > .washi {
+  position: absolute; z-index: 2;
+  top: -13px; right: 26px;
+  width: 112px; height: 31px;
+  transform: rotate(23deg);
+  opacity: .92;
+  background:
+    repeating-linear-gradient(0deg, rgb(247 143 184 / .55) 0 7px, transparent 7px 14px),
+    repeating-linear-gradient(90deg, rgb(247 143 184 / .55) 0 7px, rgb(255 255 255 / .75) 7px 14px);
+  clip-path: polygon(2% 12%, 98% 0, 100% 82%, 96% 100%, 3% 92%, 0 30%);
+  box-shadow: 0 3px 7px rgb(180 60 105 / .18);
+}
+.sticker-sparkles { top: 37%; right: 2px; width: clamp(46px, 11vw, 60px); animation: bob 2.8s ease-in-out infinite; }
+.family-line {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0 22px 7px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: clamp(31px, 8.5vw, 40px);
+  line-height: 1.2;
+  color: var(--pink);
+  border-bottom: 1.5px solid #d9a7b8;
+}
+.invite-line-2 { margin-top: 9px; }
+
+/* --- Tối ưu điện thoại: thiệp vừa màn hình, chữ dễ đọc, nút dễ chạm --- */
+@media (max-width: 560px) {
+  body { padding: 12px 9px 20px; place-items: start center; }
+  .card { padding: 28px 17px 24px; border-radius: 19px; }
+  .stamp-edge { inset: 7px; border-radius: 14px; }
+  .sticker-cap, .sticker-camera { width: 58px; top: 10px; }
+  .sticker-cap { left: 6px; }
+  .sticker-camera { right: 6px; }
+  .card > .washi { width: 84px; height: 25px; right: 16px; top: -10px; }
+  h1 { font-size: clamp(46px, 14vw, 60px); }
+  .subtitle { font-size: 15.5px; }
+  .invite-line { margin-top: 20px; font-size: 15px; }
+  .invite-line-2 { margin-top: 8px; }
+  .name { font-size: clamp(39px, 11.5vw, 50px); }
+  .message { font-size: 15px; line-height: 1.6; }
+  /* Hai ô thông tin vẫn nằm cạnh nhau để thiệp đỡ dài trên điện thoại */
+  .info { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
+  .info-row { padding: 12px 6px 13px; border-radius: 14px; }
+  .info-row strong { font-size: 15.5px; }
+  .info-row span:last-child { font-size: 12.5px; }
+  .countdown { gap: 7px; margin-top: 12px; }
+  .countdown div { padding: 8px 2px 7px; border-radius: 12px; }
+  .countdown strong { font-size: 23px; }
+  .actions { gap: 8px; margin-top: 18px; }
+  .btn { min-height: 46px; padding: 11px 15px; font-size: 14.5px; }
+  .note { font-size: 13.5px; }
+  .sticker-balloon { left: -9px; width: 40px; opacity: .88; }
+  .sticker-flower { right: -7px; width: 42px; opacity: .88; }
+  .sticker-sparkles { width: 40px; right: 0; }
+  .sticker-heart { left: 8px; bottom: 9px; }
+  .sticker-book { right: 6px; bottom: 9px; }
+}
