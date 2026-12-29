@@ -330,3 +330,39 @@ footer p { margin: 0; font: 700 14px "Baloo 2", sans-serif; letter-spacing: .04e
   .invite-top { font-size: 18.5px; }
   .invite-line-2 { font-size: 16.5px; }
 }
+
+/* Ảnh thiệp đóng khung polaroid, dán washi tape ở trên */
+.photo-card {
+  position: relative;
+  max-width: 420px;
+  margin: 24px auto 4px;
+  padding: 12px 12px 8px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 14px 30px rgb(180 60 105 / .18);
+  transform: rotate(-1.4deg);
+}
+.photo-card::before {
+  content: "";
+  position: absolute; z-index: 1;
+  top: -13px; left: 50%;
+  width: 104px; height: 28px;
+  transform: translateX(-50%) rotate(-3deg);
+  opacity: .92;
+  background:
+    repeating-linear-gradient(0deg, rgb(247 143 184 / .55) 0 7px, transparent 7px 14px),
+    repeating-linear-gradient(90deg, rgb(247 143 184 / .55) 0 7px, rgb(255 255 255 / .75) 7px 14px);
+  clip-path: polygon(2% 12%, 98% 0, 100% 82%, 96% 100%, 3% 92%, 0 30%);
+}
+.photo-card img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.photo-card figcaption {
+  padding: 8px 4px 4px;
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: 25px;
+  color: #b02a57;
+}
+@media (max-width: 560px) {
+  .photo-card { max-width: 100%; margin-top: 22px; padding: 10px 10px 6px; }
+  .photo-card figcaption { font-size: 23px; }
+}
