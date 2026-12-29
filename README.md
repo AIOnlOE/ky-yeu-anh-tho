@@ -12,9 +12,8 @@ Thiệp mời online cho buổi lễ tốt nghiệp và chụp kỷ yếu lớp 
 | --- | --- |
 | `index.html` | Nội dung thiệp (tên, thời gian, địa điểm, nút bấm) |
 | `style.css` | Giao diện hồng – vàng – kem, viền tem thư, sticker |
-| `script.js` | Đếm ngược, confetti, nút chia sẻ thiệp |
+| `script.js` | Confetti, nút chia sẻ thiệp |
 
 Muốn sửa thông tin, mở `index.html` và tìm các dòng ghi chú **SỬA Ở ĐÂY**.
-Nếu đổi ngày giờ, sửa thêm `EVENT_TIME` ở đầu `script.js`.
 
 Trang tĩnh thuần HTML/CSS/JS, deploy trên Vercel, tự cập nhật khi push lên nhánh `main`.

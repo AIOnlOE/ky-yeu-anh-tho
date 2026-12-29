@@ -1,26 +1,5 @@
-// Thiệp mời Anh Thơ — đếm ngược, confetti và nút chia sẻ.
-// SỬA Ở ĐÂY nếu đổi ngày giờ buổi lễ (giờ Việt Nam).
-const EVENT_TIME = new Date("2027-02-10T10:30:00+07:00").getTime();
+// Thiệp mời Anh Thơ — confetti và nút chia sẻ.
 const COLORS = ["#e5487c", "#f5b921", "#7cc7e8", "#f2a7c3", "#9ad29a"];
-
-// --- Đếm ngược tới giờ bắt đầu ---
-const fields = {
-  days: document.getElementById("cd-days"),
-  hours: document.getElementById("cd-hours"),
-  mins: document.getElementById("cd-mins"),
-  secs: document.getElementById("cd-secs"),
-};
-
-function tickCountdown() {
-  const left = Math.max(0, EVENT_TIME - Date.now());
-  const pad = (n) => String(n).padStart(2, "0");
-  fields.days.textContent = Math.floor(left / 86_400_000);
-  fields.hours.textContent = pad(Math.floor(left / 3_600_000) % 24);
-  fields.mins.textContent = pad(Math.floor(left / 60_000) % 60);
-  fields.secs.textContent = pad(Math.floor(left / 1_000) % 60);
-}
-tickCountdown();
-setInterval(tickCountdown, 1000);
 
 // --- Confetti rơi nhẹ phía sau thiệp ---
 const bg = document.querySelector(".confetti-bg");
