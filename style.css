@@ -316,3 +316,17 @@ footer p { margin: 0; font: 700 14px "Baloo 2", sans-serif; letter-spacing: .04e
   .sticker-heart { left: 8px; bottom: 9px; }
   .sticker-book { right: 6px; bottom: 9px; }
 }
+
+/* Dòng mời dùng chữ serif nghiêng cho hợp với "gia đình mình", tránh lệch font */
+.invite-top, .invite-line-2 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 600;
+  color: #b02a57;
+}
+.invite-top { font-size: 20px; letter-spacing: .02em; }
+.invite-line-2 { font-size: 17.5px; }
+@media (max-width: 560px) {
+  .invite-top { font-size: 18.5px; }
+  .invite-line-2 { font-size: 16.5px; }
+}
