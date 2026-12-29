@@ -1,0 +1,255 @@
+/* Thiệp mời Anh Thơ — toàn bộ giao diện nằm trong file này.
+   Muốn đổi màu: sửa các biến ở :root bên dưới. */
+:root {
+  --pink: #e5487c;        /* hồng chính của tiêu đề */
+  --pink-soft: #fbe3ee;   /* hồng nhạt của viền tem */
+  --yellow: #f5b921;      /* vàng điểm nhấn */
+  --cream: #fff8e9;       /* nền kem của thiệp */
+  --ink: #7a2440;         /* màu chữ chính */
+  --ink-soft: #a15a72;    /* màu chữ phụ */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 18px 14px 28px;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  color: var(--ink);
+  /* Nền hồng chấm bi nhẹ giống bản thiệp gốc */
+  background:
+    radial-gradient(circle, #f7c3d8 2.2px, transparent 2.6px) 0 0 / 26px 26px,
+    linear-gradient(160deg, #fdeef4, #fff3d9);
+  overflow-x: hidden;
+}
+
+/* Confetti rơi nhẹ phía sau (script.js tạo các mảnh giấy) */
+.confetti-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.confetti-bg i {
+  position: absolute; top: -16px; width: 8px; height: 13px; border-radius: 2px;
+  opacity: .55; animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(110svh) rotate(560deg); }
+}
+
+/* Khung thiệp chính */
+.card {
+  position: relative;
+  width: min(560px, 100%);
+  padding: clamp(30px, 7vw, 48px) clamp(20px, 6vw, 44px) 30px;
+  text-align: center;
+  background:
+    radial-gradient(circle, #f6e3c8 1.4px, transparent 1.8px) 0 0 / 18px 18px,
+    var(--cream);
+  border-radius: 22px;
+  box-shadow: 0 22px 50px rgb(180 60 105 / .22), 0 4px 14px rgb(180 60 105 / .14);
+  animation: rise .7s ease both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Viền tem thư: đường chấm hồng bao quanh thiệp */
+.stamp-edge {
+  position: absolute; inset: 10px;
+  border: 3px dashed #f0a8c4;
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+/* Sticker trang trí hai góc trên */
+.sticker { position: absolute; width: clamp(74px, 18vw, 104px); filter: drop-shadow(0 5px 6px rgb(180 60 105 / .2)); }
+.sticker-cap { top: 14px; left: 10px; transform: rotate(-10deg); animation: bob 3.2s ease-in-out infinite; }
+.sticker-camera { top: 16px; right: 10px; transform: rotate(8deg); animation: bob 3.6s ease-in-out infinite reverse; }
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+/* Dòng "Thư mời tham dự" phía trên tiêu đề */
+.badge {
+  display: inline-block;
+  margin: 6px 0 4px;
+  padding: 5px 16px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: clamp(17px, 4.6vw, 21px);
+  color: #b02a57;
+  background: #ffe08a;
+  border: 2.5px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #eec25e;
+  transform: rotate(-2deg);
+}
+
+/* Tiêu đề LỄ TỐT NGHIỆP */
+h1 {
+  margin: 8px 0 2px;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 800;
+  font-size: clamp(52px, 14.5vw, 84px);
+  line-height: .98;
+  letter-spacing: .01em;
+  color: var(--pink);
+  text-shadow: 3px 3px 0 #ffd9e7, 6px 6px 0 rgb(245 185 33 / .35);
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: clamp(16px, 4.4vw, 20px);
+  color: #c98a12;
+}
+
+.invite-line { margin: 26px 0 0; font-size: 15.5px; color: var(--ink-soft); }
+
+/* Tên người mời — chữ viết tay nổi bật */
+.name {
+  margin: 2px 0 0;
+  font-family: "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: clamp(42px, 11vw, 58px);
+  line-height: 1.15;
+  color: #b02a57;
+}
+
+.class-line { margin: 2px 0 0; font-size: 14.5px; font-weight: 600; color: var(--ink-soft); }
+
+.message {
+  margin: 18px auto 0;
+  max-width: 42ch;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+/* Hai ô thông tin thời gian / địa điểm */
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.info-row {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  padding: 14px 10px 15px;
+  background: #fff;
+  border: 2px solid var(--pink-soft);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 var(--pink-soft);
+}
+.info-label {
+  font-family: "Baloo 2", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #c98a12;
+}
+.info-row strong { font-size: clamp(16.5px, 4.6vw, 19px); color: #b02a57; }
+.info-row span:last-child { font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; }
+
+/* Hàng đếm ngược */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+.countdown div {
+  padding: 10px 4px 8px;
+  background: linear-gradient(180deg, #fff, #fff6e3);
+  border: 2px dashed #f0c98a;
+  border-radius: 14px;
+}
+.countdown strong {
+  display: block;
+  font-family: "Baloo 2", sans-serif;
+  font-size: clamp(24px, 7vw, 32px);
+  line-height: 1.05;
+  color: var(--pink);
+  font-variant-numeric: tabular-nums;
+}
+.countdown span { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* Các nút thao tác */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 11px 18px;
+  font: 700 15px "Baloo 2", sans-serif;
+  color: #b02a57;
+  background: #fff;
+  border: 2.5px solid #f0a8c4;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #f0a8c4;
+  text-decoration: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #f0a8c4; }
+.btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #f0a8c4; }
+.btn-main { color: #fff; background: var(--pink); border-color: #c93a6b; box-shadow: 0 3px 0 #c93a6b; }
+.btn-main:hover { box-shadow: 0 5px 0 #c93a6b; }
+.btn-main:active { box-shadow: 0 1px 0 #c93a6b; }
+
+.note {
+  margin: 20px auto 0;
+  max-width: 44ch;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Chân thiệp */
+footer { margin-top: 22px; }
+.footer-line {
+  display: block;
+  width: 120px; height: 4px;
+  margin: 0 auto 10px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(90deg, var(--pink) 0 14px, var(--yellow) 14px 28px);
+}
+footer p { margin: 0; font: 700 14px "Baloo 2", sans-serif; letter-spacing: .04em; color: #c98a12; }
+
+/* Mảnh confetti bung ra khi chạm vào thiệp (script.js tạo) */
+.burst {
+  position: fixed; width: 9px; height: 14px; border-radius: 2px;
+  pointer-events: none; z-index: 5;
+}
+
+/* Thông báo "Đã sao chép link" */
+.toast {
+  position: fixed; left: 50%; bottom: 22px;
+  transform: translate(-50%, 16px);
+  margin: 0; padding: 10px 18px;
+  font-size: 14px; font-weight: 600; color: #fff;
+  background: #b02a57; border-radius: 999px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Màn hình hẹp: hai ô thông tin xếp dọc cho dễ đọc */
+@media (max-width: 430px) {
+  .info { grid-template-columns: 1fr; }
+  .sticker { width: 64px; }
+}
+
+/* Tôn trọng cài đặt giảm chuyển động của người xem */
+@media (prefers-reduced-motion: reduce) {
+  .card, .sticker, .confetti-bg i { animation: none; }
+}
